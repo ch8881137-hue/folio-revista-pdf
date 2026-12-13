@@ -1,0 +1,41 @@
+{
+  "title": "Biblioteca Folio",
+  "books": [
+    {
+      "id": "romeo-y-julieta",
+      "title": "Romeo y Julieta",
+      "shelf": 1,
+      "url": "samples/Romeo_y_Julieta.pdf"
+    },
+    {
+      "id": "el-sindicalismo",
+      "title": "El Sindicalismo en El Salvador",
+      "shelf": 1,
+      "url": "samples/El_Sindicalismo_en_El_Salvador.pdf"
+    },
+    {
+      "id": "presentacion-1",
+      "title": "Presentación I",
+      "shelf": 1,
+      "url": "samples/PRESENTACION_1.pdf"
+    },
+    {
+      "id": "Tarjetas_de_Agradecimiento-mxm03l73",
+      "title": "Tarjetas de Agradecimiento",
+      "shelf": 2,
+      "url": "samples/Tarjetas_de_Agradecimiento_mxm03l73.pdf"
+    },
+    {
+      "id": "reporte-legnano",
+      "title": "Reporte Pizzería Legnano",
+      "shelf": 1,
+      "url": "samples/Reporte_Audiencia_Pizzeria_Legnano_Sv.pdf"
+    },
+    {
+      "id": "presentacion-2",
+      "title": "Presentación II",
+      "shelf": 2,
+      "url": "samples/PRESENTACION_2.pdf"
+    }
+  ]
+}

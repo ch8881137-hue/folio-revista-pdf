@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: folio-revista-pdf
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: FOLIO_USER
+        value: admin
+      - key: FOLIO_PASS
+        value: admin123

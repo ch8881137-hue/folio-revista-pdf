@@ -1,0 +1,13 @@
+{
+  "name": "folio-revista-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Estantería digital interactiva y visor de revistas PDF con animación realista de paso de página.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

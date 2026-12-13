@@ -1,0 +1,351 @@
+:root,
+:root[data-theme="blush"] {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(50% 0.19 27); --color-success: oklch(52% 0.13 150);
+  --container: 1280px; --gutter: 48px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Swatch preview colors for the theme menu */
+  --swatch-blush: oklch(88% 0.045 14);
+  --swatch-walnut: oklch(32% 0.04 58);
+  --swatch-linen: oklch(89% 0.024 80);
+  --swatch-sage: oklch(86% 0.038 148);
+  --swatch-lavender: oklch(87% 0.038 302);
+  --swatch-slate: oklch(29% 0.04 255);
+
+  /* Default Theme: Rosado Claro (Editorial Blush & Quartz) */
+  --color-desk-glow: oklch(96.5% 0.016 14);
+  --color-desk-mid: oklch(92.8% 0.022 13);
+  --color-desk-edge: oklch(88.2% 0.028 12);
+  --color-paper: oklch(97.2% 0.012 14);
+  --color-paper-2: oklch(94.6% 0.018 14);
+  --color-paper-3: oklch(91.2% 0.024 13);
+  --color-sheet-bg: oklch(99.4% 0.004 16);
+  --color-ink: oklch(23% 0.034 12);
+  --color-ink-2: oklch(34% 0.032 12);
+  --color-muted: oklch(47% 0.03 12);
+  --color-rule: oklch(83.5% 0.026 13);
+  --color-rule-2: oklch(88% 0.02 14);
+  --color-accent: oklch(48% 0.125 10);
+  --color-accent-soft: oklch(90% 0.036 12);
+  --color-accent-ink: oklch(98.5% 0.006 14);
+  --color-focus: oklch(50% 0.13 10);
+  --color-scrim: oklch(22% 0.028 12 / 0.44);
+  --color-badge-ink: oklch(98.5% 0.006 14);
+
+  /* Floating Architectural Shelf Surfaces */
+  --wall-halo: oklch(98.5% 0.012 16 / 0.75);
+  --plank-top-back: oklch(86.5% 0.028 14);
+  --plank-top-front: oklch(91.5% 0.024 15);
+  --plank-lip: oklch(96.5% 0.015 16);
+  --plank-front-hi: oklch(85% 0.032 14);
+  --plank-front-lo: oklch(78.5% 0.036 13);
+  --plank-seam-top: oklch(40% 0.03 12 / 0.12);
+  --plank-seam-bottom: oklch(35% 0.03 12 / 0.22);
+  --plank-cast-shadow: 0 16px 30px -8px oklch(32% 0.04 12 / 0.2), 0 4px 10px -2px oklch(32% 0.04 12 / 0.12);
+  --drop-zone-bg: oklch(48% 0.125 10 / 0.08);
+
+  /* 3D Standing Book Physical Details */
+  --book-paper-edge:
+    1px 0 0 oklch(96% 0.006 16),
+    2px 0 0 oklch(86% 0.016 14),
+    3px 0 0 oklch(94% 0.006 16),
+    4px 0 0 oklch(79% 0.02 13),
+    0 12px 22px -5px oklch(28% 0.035 12 / 0.24),
+    -3px 6px 14px -4px oklch(28% 0.035 12 / 0.15);
+  --book-paper-edge-hover:
+    1px 0 0 oklch(96% 0.006 16),
+    2px 0 0 oklch(86% 0.016 14),
+    3px 0 0 oklch(94% 0.006 16),
+    4px 0 0 oklch(79% 0.02 13),
+    0 20px 30px -6px oklch(28% 0.035 12 / 0.32),
+    -5px 12px 18px -6px oklch(28% 0.035 12 / 0.2);
+  --book-spine-crease: linear-gradient(
+    90deg,
+    oklch(0% 0 0 / 0.22) 0%,
+    oklch(100% 0 0 / 0.22) 3.5%,
+    oklch(0% 0 0 / 0.13) 6.5%,
+    oklch(100% 0 0 / 0.08) 9%,
+    oklch(0% 0 0 / 0) 14%
+  );
+
+  --edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.72);
+  --shadow-part: 0 1px 0 oklch(28% 0.03 12 / 0.1), 0 8px 18px -6px oklch(28% 0.03 12 / 0.14);
+  --shadow-panel: 0 1px 0 oklch(28% 0.03 12 / 0.12), 0 24px 48px -14px oklch(28% 0.03 12 / 0.22);
+
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --radius-card: 18px; --radius-part: 10px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: none;
+  --tracking-display: -0.03em; --display-weight: 500;
+}
+
+/* Theme 2: Nogal Cálido (Warm Walnut Studio) */
+:root[data-theme="walnut"] {
+  color-scheme: dark;
+  --color-desk-glow: oklch(28% 0.028 64);
+  --color-desk-mid: oklch(20.5% 0.02 58);
+  --color-desk-edge: oklch(14.8% 0.015 54);
+  --color-paper: oklch(19% 0.019 58);
+  --color-paper-2: oklch(23.5% 0.022 58);
+  --color-paper-3: oklch(28% 0.025 60);
+  --color-sheet-bg: oklch(98.5% 0.005 82);
+  --color-ink: oklch(95% 0.012 82);
+  --color-ink-2: oklch(86% 0.015 78);
+  --color-muted: oklch(72% 0.018 72);
+  --color-rule: oklch(33% 0.022 58);
+  --color-rule-2: oklch(26% 0.018 58);
+  --color-accent: oklch(80% 0.092 74);
+  --color-accent-soft: oklch(29% 0.042 72);
+  --color-accent-ink: oklch(19% 0.03 62);
+  --color-focus: oklch(80% 0.092 74);
+  --color-scrim: oklch(10% 0.015 56 / 0.76);
+  --color-badge-ink: oklch(98% 0.006 82);
+
+  --wall-halo: oklch(27.5% 0.03 64 / 0.55);
+  --plank-top-back: oklch(26% 0.028 56);
+  --plank-top-front: oklch(36% 0.038 60);
+  --plank-lip: oklch(47% 0.046 64);
+  --plank-front-hi: oklch(33% 0.036 58);
+  --plank-front-lo: oklch(23% 0.026 54);
+  --plank-seam-top: oklch(0% 0 0 / 0.24);
+  --plank-seam-bottom: oklch(0% 0 0 / 0.42);
+  --plank-cast-shadow: 0 18px 34px -8px oklch(0% 0 0 / 0.62), 0 4px 10px -2px oklch(0% 0 0 / 0.42);
+  --drop-zone-bg: oklch(80% 0.092 74 / 0.08);
+
+  --book-paper-edge:
+    1px 0 0 oklch(93% 0.01 82),
+    2px 0 0 oklch(82% 0.014 78),
+    3px 0 0 oklch(91% 0.01 82),
+    4px 0 0 oklch(76% 0.016 74),
+    0 12px 20px -4px oklch(0% 0 0 / 0.58),
+    -4px 6px 14px -4px oklch(0% 0 0 / 0.36);
+  --book-paper-edge-hover:
+    1px 0 0 oklch(94% 0.01 82),
+    2px 0 0 oklch(83% 0.014 78),
+    3px 0 0 oklch(92% 0.01 82),
+    4px 0 0 oklch(77% 0.016 74),
+    0 22px 32px -6px oklch(0% 0 0 / 0.68),
+    -6px 12px 20px -6px oklch(0% 0 0 / 0.44);
+
+  --edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.11);
+  --shadow-part: 0 1px 0 oklch(0% 0 0 / 0.38), 0 8px 18px -6px oklch(0% 0 0 / 0.44);
+  --shadow-panel: 0 1px 0 oklch(0% 0 0 / 0.38), 0 24px 48px -14px oklch(0% 0 0 / 0.62);
+}
+
+/* Theme 3: Arena Clara (Warm Gallery Linen & Bleached Oak) */
+:root[data-theme="linen"] {
+  color-scheme: light;
+  --color-desk-glow: oklch(96% 0.012 84);
+  --color-desk-mid: oklch(91.2% 0.017 80);
+  --color-desk-edge: oklch(85.5% 0.022 76);
+  --color-paper: oklch(97% 0.009 82);
+  --color-paper-2: oklch(94.2% 0.013 80);
+  --color-paper-3: oklch(90.8% 0.016 78);
+  --color-sheet-bg: oklch(99.2% 0.004 82);
+  --color-ink: oklch(20% 0.012 72);
+  --color-ink-2: oklch(32% 0.014 72);
+  --color-muted: oklch(46% 0.016 72);
+  --color-rule: oklch(82% 0.018 78);
+  --color-rule-2: oklch(87% 0.015 80);
+  --color-accent: oklch(43% 0.075 190);
+  --color-accent-soft: oklch(89% 0.03 190);
+  --color-accent-ink: oklch(98% 0.006 85);
+  --color-focus: oklch(48% 0.088 190);
+  --color-scrim: oklch(20% 0.012 76 / 0.45);
+  --color-badge-ink: oklch(98% 0.006 85);
+
+  --wall-halo: oklch(98.5% 0.01 84 / 0.78);
+  --plank-top-back: oklch(82% 0.032 74);
+  --plank-top-front: oklch(87.5% 0.03 76);
+  --plank-lip: oklch(93.5% 0.022 80);
+  --plank-front-hi: oklch(80% 0.036 72);
+  --plank-front-lo: oklch(73% 0.038 70);
+  --plank-seam-top: oklch(30% 0.02 70 / 0.12);
+  --plank-seam-bottom: oklch(25% 0.02 70 / 0.22);
+  --plank-cast-shadow: 0 16px 28px -8px oklch(25% 0.02 70 / 0.22), 0 4px 10px -2px oklch(25% 0.02 70 / 0.12);
+  --drop-zone-bg: oklch(43% 0.075 190 / 0.08);
+
+  --book-paper-edge:
+    1px 0 0 oklch(96% 0.006 82),
+    2px 0 0 oklch(85% 0.012 78),
+    3px 0 0 oklch(94% 0.006 82),
+    4px 0 0 oklch(78% 0.016 74),
+    0 12px 20px -5px oklch(22% 0.02 70 / 0.24),
+    -3px 6px 14px -4px oklch(22% 0.02 70 / 0.15);
+  --book-paper-edge-hover:
+    1px 0 0 oklch(96% 0.006 82),
+    2px 0 0 oklch(85% 0.012 78),
+    3px 0 0 oklch(94% 0.006 82),
+    4px 0 0 oklch(78% 0.016 74),
+    0 20px 30px -6px oklch(22% 0.02 70 / 0.32),
+    -5px 12px 18px -6px oklch(22% 0.02 70 / 0.2);
+
+  --edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.7);
+  --shadow-part: 0 1px 0 oklch(22% 0.01 76 / 0.1), 0 8px 18px -6px oklch(22% 0.01 76 / 0.14);
+  --shadow-panel: 0 1px 0 oklch(22% 0.01 76 / 0.12), 0 24px 48px -14px oklch(22% 0.02 76 / 0.22);
+}
+
+/* Theme 4: Salvia Suave (Botanical Sage & Stone) */
+:root[data-theme="sage"] {
+  color-scheme: light;
+  --color-desk-glow: oklch(95.5% 0.018 148);
+  --color-desk-mid: oklch(91% 0.022 146);
+  --color-desk-edge: oklch(85.8% 0.026 144);
+  --color-paper: oklch(96.5% 0.014 148);
+  --color-paper-2: oklch(93.8% 0.018 147);
+  --color-paper-3: oklch(90.2% 0.022 146);
+  --color-sheet-bg: oklch(99.2% 0.004 145);
+  --color-ink: oklch(21% 0.028 152);
+  --color-ink-2: oklch(33% 0.026 150);
+  --color-muted: oklch(46% 0.024 148);
+  --color-rule: oklch(82% 0.024 146);
+  --color-rule-2: oklch(87% 0.018 147);
+  --color-accent: oklch(42% 0.088 155);
+  --color-accent-soft: oklch(89% 0.034 150);
+  --color-accent-ink: oklch(98.5% 0.006 148);
+  --color-focus: oklch(46% 0.095 155);
+  --color-scrim: oklch(18% 0.024 150 / 0.45);
+  --color-badge-ink: oklch(98.5% 0.006 148);
+
+  --wall-halo: oklch(98% 0.012 148 / 0.76);
+  --plank-top-back: oklch(82% 0.028 145);
+  --plank-top-front: oklch(87.5% 0.026 146);
+  --plank-lip: oklch(93.5% 0.018 148);
+  --plank-front-hi: oklch(80% 0.03 145);
+  --plank-front-lo: oklch(73.5% 0.032 144);
+  --plank-seam-top: oklch(25% 0.024 148 / 0.12);
+  --plank-seam-bottom: oklch(22% 0.024 148 / 0.22);
+  --plank-cast-shadow: 0 16px 28px -8px oklch(24% 0.03 148 / 0.2), 0 4px 10px -2px oklch(24% 0.03 148 / 0.12);
+  --drop-zone-bg: oklch(42% 0.088 155 / 0.08);
+
+  --book-paper-edge:
+    1px 0 0 oklch(96% 0.006 148),
+    2px 0 0 oklch(85% 0.014 146),
+    3px 0 0 oklch(94% 0.006 148),
+    4px 0 0 oklch(78% 0.018 145),
+    0 12px 20px -5px oklch(22% 0.026 150 / 0.24),
+    -3px 6px 14px -4px oklch(22% 0.026 150 / 0.15);
+  --book-paper-edge-hover:
+    1px 0 0 oklch(96% 0.006 148),
+    2px 0 0 oklch(85% 0.014 146),
+    3px 0 0 oklch(94% 0.006 148),
+    4px 0 0 oklch(78% 0.018 145),
+    0 20px 30px -6px oklch(22% 0.026 150 / 0.32),
+    -5px 12px 18px -6px oklch(22% 0.026 150 / 0.2);
+
+  --edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.7);
+  --shadow-part: 0 1px 0 oklch(22% 0.02 150 / 0.1), 0 8px 18px -6px oklch(22% 0.02 150 / 0.14);
+  --shadow-panel: 0 1px 0 oklch(22% 0.02 150 / 0.12), 0 24px 48px -14px oklch(22% 0.02 150 / 0.22);
+}
+
+/* Theme 5: Lavanda Bruma (Soft Lilac Mist) */
+:root[data-theme="lavender"] {
+  color-scheme: light;
+  --color-desk-glow: oklch(96% 0.016 302);
+  --color-desk-mid: oklch(92% 0.022 300);
+  --color-desk-edge: oklch(87.2% 0.028 298);
+  --color-paper: oklch(96.8% 0.012 302);
+  --color-paper-2: oklch(94.2% 0.018 301);
+  --color-paper-3: oklch(90.6% 0.024 300);
+  --color-sheet-bg: oklch(99.4% 0.004 302);
+  --color-ink: oklch(22% 0.034 302);
+  --color-ink-2: oklch(34% 0.03 300);
+  --color-muted: oklch(47% 0.028 298);
+  --color-rule: oklch(83% 0.024 300);
+  --color-rule-2: oklch(88% 0.018 301);
+  --color-accent: oklch(45% 0.12 296);
+  --color-accent-soft: oklch(90% 0.035 300);
+  --color-accent-ink: oklch(98.5% 0.006 302);
+  --color-focus: oklch(48% 0.125 296);
+  --color-scrim: oklch(20% 0.028 300 / 0.45);
+  --color-badge-ink: oklch(98.5% 0.006 302);
+
+  --wall-halo: oklch(98.5% 0.01 302 / 0.76);
+  --plank-top-back: oklch(85% 0.026 300);
+  --plank-top-front: oklch(90.5% 0.022 301);
+  --plank-lip: oklch(96% 0.014 302);
+  --plank-front-hi: oklch(83.5% 0.03 300);
+  --plank-front-lo: oklch(77% 0.034 298);
+  --plank-seam-top: oklch(30% 0.03 300 / 0.12);
+  --plank-seam-bottom: oklch(26% 0.03 300 / 0.22);
+  --plank-cast-shadow: 0 16px 28px -8px oklch(28% 0.035 300 / 0.2), 0 4px 10px -2px oklch(28% 0.035 300 / 0.12);
+  --drop-zone-bg: oklch(45% 0.12 296 / 0.08);
+
+  --book-paper-edge:
+    1px 0 0 oklch(96% 0.006 302),
+    2px 0 0 oklch(85% 0.016 300),
+    3px 0 0 oklch(94% 0.006 302),
+    4px 0 0 oklch(78% 0.02 298),
+    0 12px 20px -5px oklch(25% 0.03 300 / 0.24),
+    -3px 6px 14px -4px oklch(25% 0.03 300 / 0.15);
+  --book-paper-edge-hover:
+    1px 0 0 oklch(96% 0.006 302),
+    2px 0 0 oklch(85% 0.016 300),
+    3px 0 0 oklch(94% 0.006 302),
+    4px 0 0 oklch(78% 0.02 298),
+    0 20px 30px -6px oklch(25% 0.03 300 / 0.32),
+    -5px 12px 18px -6px oklch(25% 0.03 300 / 0.2);
+
+  --edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.72);
+  --shadow-part: 0 1px 0 oklch(25% 0.025 300 / 0.1), 0 8px 18px -6px oklch(25% 0.025 300 / 0.14);
+  --shadow-panel: 0 1px 0 oklch(25% 0.025 300 / 0.12), 0 24px 48px -14px oklch(25% 0.025 300 / 0.22);
+}
+
+/* Theme 6: Azul Noche (Evening Slate Gallery) */
+:root[data-theme="slate"] {
+  color-scheme: dark;
+  --color-desk-glow: oklch(27% 0.032 254);
+  --color-desk-mid: oklch(19.5% 0.025 256);
+  --color-desk-edge: oklch(13.8% 0.02 258);
+  --color-paper: oklch(17.5% 0.022 256);
+  --color-paper-2: oklch(22% 0.025 256);
+  --color-paper-3: oklch(26.5% 0.027 256);
+  --color-ink: oklch(94.5% 0.012 85);
+  --color-ink-2: oklch(84.5% 0.016 255);
+  --color-muted: oklch(72% 0.02 255);
+  --color-rule: oklch(32% 0.024 256);
+  --color-rule-2: oklch(25.5% 0.022 256);
+  --color-accent: oklch(82% 0.095 68);
+  --color-accent-soft: oklch(27% 0.038 68);
+  --color-accent-ink: oklch(20% 0.03 62);
+  --color-focus: oklch(82% 0.095 68);
+  --color-scrim: oklch(10% 0.02 258 / 0.78);
+  --color-badge-ink: oklch(98% 0.006 85);
+
+  --wall-halo: oklch(27.5% 0.035 252 / 0.55);
+  --plank-top-back: oklch(24.5% 0.026 255);
+  --plank-top-front: oklch(33% 0.03 254);
+  --plank-lip: oklch(44% 0.034 252);
+  --plank-front-hi: oklch(30% 0.028 255);
+  --plank-front-lo: oklch(21% 0.022 258);
+  --plank-seam-top: oklch(0% 0 0 / 0.24);
+  --plank-seam-bottom: oklch(0% 0 0 / 0.42);
+  --plank-cast-shadow: 0 18px 34px -8px oklch(0% 0 0 / 0.62), 0 4px 10px -2px oklch(0% 0 0 / 0.42);
+  --drop-zone-bg: oklch(82% 0.095 68 / 0.08);
+
+  --book-paper-edge:
+    1px 0 0 oklch(93% 0.01 82),
+    2px 0 0 oklch(82% 0.014 78),
+    3px 0 0 oklch(91% 0.01 82),
+    4px 0 0 oklch(76% 0.016 74),
+    0 12px 20px -4px oklch(0% 0 0 / 0.58),
+    -4px 6px 14px -4px oklch(0% 0 0 / 0.36);
+  --book-paper-edge-hover:
+    1px 0 0 oklch(94% 0.01 82),
+    2px 0 0 oklch(83% 0.014 78),
+    3px 0 0 oklch(92% 0.01 82),
+    4px 0 0 oklch(77% 0.016 74),
+    0 22px 32px -6px oklch(0% 0 0 / 0.68),
+    -6px 12px 20px -6px oklch(0% 0 0 / 0.44);
+
+  --edge-light: inset 0 1px 0 oklch(100% 0 0 / 0.11);
+  --shadow-part: 0 1px 0 oklch(0% 0 0 / 0.38), 0 8px 18px -6px oklch(0% 0 0 / 0.44);
+  --shadow-panel: 0 1px 0 oklch(0% 0 0 / 0.38), 0 24px 48px -14px oklch(0% 0 0 / 0.62);
+}

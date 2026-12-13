@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="es" data-theme="blush">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Folio: Estantería y Revista PDF</title>
+  <meta name="description" content="Estantería flotante interactiva para organizar libros PDF arrastrándolos entre estantes y leerlos con paso de página realista.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <!-- VIEW 1: BOUTIQUE FLOATING BOOKCASE (ESTANTERÍA) -->
+  <div id="bookcaseView" class="bookcase-view">
+    <header class="bookcase-bar">
+      <div class="bookcase-bar__left">
+        <div class="search-box">
+          <svg class="search-box__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <label for="searchInput" class="visually-hidden">Buscar en la estantería</label>
+          <input id="searchInput" class="search-box__input" type="search" placeholder="Buscar libro o PDF…">
+        </div>
+      </div>
+
+      <div class="bookcase-bar__center">
+        <h1 id="bookcaseTitle" class="bookcase-title">Biblioteca Folio</h1>
+        <button id="btnRenameShelf" class="icon-btn" type="button" hidden aria-label="Renombrar estantería" title="Cambiar título de la estantería">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bookcase-bar__right">
+        <div class="theme-picker">
+          <button id="btnShelfTheme" class="btn-pill" type="button" aria-haspopup="menu" aria-expanded="false" title="Elegir tema de color">
+            <span id="shelfThemeDot" class="theme-dot theme-dot--blush" aria-hidden="true"></span>
+            <span id="shelfThemeName" class="hide-mobile-text">Rosado</span>
+          </button>
+          <div id="shelfThemeMenu" class="theme-menu" role="menu" hidden></div>
+        </div>
+
+        <button id="btnOpenLogin" class="btn-pill" type="button" title="Iniciar sesión para subir y gestionar PDFs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Acceso</span>
+        </button>
+
+        <button id="btnOpenUpload" class="btn-pill btn-pill--accent" type="button" hidden title="Subir nuevo libro o PDF al estante">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Subir PDF</span>
+        </button>
+
+        <button id="btnLogout" class="btn-pill btn-pill--icon" type="button" hidden aria-label="Cerrar sesión" title="Cerrar sesión de administrador">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="cabinet" class="cabinet" aria-label="Estantes de publicaciones"></main>
+  </div>
+
+  <!-- VIEW 2: FULLSCREEN MAGAZINE FLIPBOOK READER -->
+  <div id="readerView" class="reader-view" hidden>
+    <header class="hud-top">
+      <div class="hud-top__group">
+        <button id="btnBackToShelf" class="btn-pill" type="button" title="Volver a los estantes (Esc)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Estantería</span>
+        </button>
+        <span id="readerDocTitle" class="reader-doc-title"></span>
+      </div>
+
+      <div class="hud-top__group">
+        <button id="btnSound" class="btn-pill btn-pill--icon" type="button" aria-label="Sonido al pasar página" aria-pressed="true" title="Activar o silenciar sonido de páginas">
+          <svg id="iconSoundOn" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <div class="theme-picker">
+          <button id="btnReaderTheme" class="btn-pill" type="button" aria-haspopup="menu" aria-expanded="false" title="Elegir tema de color">
+            <span id="readerThemeDot" class="theme-dot theme-dot--blush" aria-hidden="true"></span>
+            <span id="readerThemeName" class="hide-mobile-text">Rosado</span>
+          </button>
+          <div id="readerThemeMenu" class="theme-menu" role="menu" hidden></div>
+        </div>
+
+        <button id="btnFullscreen" class="btn-pill" type="button" aria-label="Pantalla completa" title="Pantalla completa ampliada para PC y celular (F)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span class="hide-mobile-text">Pantalla completa</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="stage" class="stage" aria-label="Revista interactiva">
+      <button id="btnPrev" class="nav-arrow nav-arrow--prev" type="button" aria-label="Página anterior" title="Anterior (←)">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <canvas id="flipCanvas" class="flip-canvas"></canvas>
+
+      <div id="loadingOverlay" class="status-pill" role="status" aria-live="polite">
+        Abriendo publicación…
+      </div>
+
+      <div id="errorState" class="error-box" hidden>
+        <h2>No se pudo abrir el PDF</h2>
+        <p id="errorMessage">Verifica que el archivo PDF exista en la biblioteca.</p>
+        <button id="btnErrorBack" class="btn-pill" type="button">Volver a estantería</button>
+      </div>
+
+      <button id="btnNext" class="nav-arrow nav-arrow--next" type="button" aria-label="Página siguiente" title="Siguiente (→)">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </section>
+
+    <footer class="hud-bottom">
+      <button id="btnMobilePrev" class="icon-btn mobile-step" type="button" aria-label="Página anterior">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <span id="pageLabel" class="page-label num">1 / 1</span>
+
+      <label for="pageSlider" class="visually-hidden">Ir a página</label>
+      <input id="pageSlider" class="page-slider" type="range" min="1" max="1" value="1">
+
+      <button id="btnMobileNext" class="icon-btn mobile-step" type="button" aria-label="Página siguiente">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </footer>
+
+    <button id="btnExitImmersive" class="btn-pill exit-immersive-btn" type="button" hidden title="Salir de pantalla completa (Esc)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20"></polyline>
+        <polyline points="20 10 14 10 14 4"></polyline>
+        <line x1="14" y1="10" x2="21" y2="3"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>
+      <span>Salir</span>
+    </button>
+  </div>
+
+  <!-- MODAL 1: ADMIN LOGIN -->
+  <div id="loginModal" class="modal-backdrop" hidden>
+    <form id="loginForm" class="modal-panel" aria-labelledby="loginTitle">
+      <div class="modal-panel__head">
+        <h2 id="loginTitle">Acceso de gestión</h2>
+        <button id="btnCloseLogin" class="icon-btn" type="button" aria-label="Cerrar ventana">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="loginUser" class="field__label">Usuario</label>
+        <input id="loginUser" class="field__input" type="text" autocomplete="username" value="admin" required>
+      </div>
+
+      <div class="field">
+        <label for="loginPass" class="field__label">Contraseña</label>
+        <input id="loginPass" class="field__input" type="password" autocomplete="current-password" placeholder="Ingresa tu clave" required>
+        <span class="field__hint">Clave local por defecto: admin123</span>
+      </div>
+
+      <p id="loginError" class="form-error" hidden></p>
+
+      <div class="modal-panel__actions">
+        <button id="btnCancelLogin" class="btn-pill" type="button">Cancelar</button>
+        <button class="btn-pill btn-pill--accent" type="submit">Entrar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL 2: UPLOAD PDF TO SHELF -->
+  <div id="uploadModal" class="modal-backdrop" hidden>
+    <form id="uploadForm" class="modal-panel" aria-labelledby="uploadTitle">
+      <div class="modal-panel__head">
+        <h2 id="uploadTitle">Subir PDF a la estantería</h2>
+        <button id="btnCloseUpload" class="icon-btn" type="button" aria-label="Cerrar ventana">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="uploadFile" class="field__label">Archivo PDF</label>
+        <input id="uploadFile" class="field__input" type="file" accept="application/pdf,.pdf" required style="padding-top: 7px;">
+      </div>
+
+      <div class="field">
+        <label for="uploadBookTitle" class="field__label">Título en el estante</label>
+        <input id="uploadBookTitle" class="field__input" type="text" maxlength="80" placeholder="Ej. Catálogo Primavera" required>
+      </div>
+
+      <div class="field">
+        <label for="uploadShelf" class="field__label">Estante</label>
+        <select id="uploadShelf" class="field__select">
+          <option value="1">Primer estante (superior)</option>
+          <option value="2">Segundo estante (medio)</option>
+          <option value="3">Tercer estante (inferior)</option>
+        </select>
+      </div>
+
+      <p id="uploadError" class="form-error" hidden></p>
+
+      <div class="modal-panel__actions">
+        <button id="btnCancelUpload" class="btn-pill" type="button">Cancelar</button>
+        <button id="btnSubmitUpload" class="btn-pill btn-pill--accent" type="submit">Guardar en estante</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="dropOverlay" class="drop-overlay" hidden>
+    <div class="drop-overlay__box">
+      <h2>Suelta tu PDF aquí</h2>
+      <p>Se abrirá al instante en el visor de revista.</p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="error-box">
+      <h2>Activa JavaScript para ver la estantería interactiva</h2>
+    </div>
+  </noscript>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
